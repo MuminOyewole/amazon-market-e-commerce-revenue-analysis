@@ -7,11 +7,13 @@
 
 A portfolio repository documenting a MySQL-to-Excel data analytics workflow. The project follows the process described in [“From Database to Dashboard: My Journey Connecting MySQL to Excel and Building Interactive Data Stories”](https://medium.com/@mutalibmumin870/from-database-to-dashboard-my-journey-connecting-mysql-to-excel-and-building-interactive-data-bab4684b9b08): database quality checks, ODBC connectivity, Excel cleaning and standardisation, PivotTables, measures, and an interactive dashboard.
 
+**Original article:** [Read the full Medium write-up](https://medium.com/@mutalibmumin870/from-database-to-dashboard-my-journey-connecting-mysql-to-excel-and-building-interactive-data-bab4684b9b08)
+
 > **Scope note:** The source article documents the workflow and dashboard components, but it does not publish the underlying dataset, database schema, exact SQL statements, numerical findings, or the original dashboard workbook. This repository keeps those boundaries intact. It includes reusable SQL patterns, a documentation companion workbook, and illustrations derived from the documented process without fabricating results.
 
 ## Original project screenshots
 
-The screenshots below are the original visuals embedded in the project write-up.
+The screenshots below are the original visuals embedded in the project write-up. They are included from the article source for portfolio reference; the captions and context can be verified in the original Medium article.
 
 ### Figure 1 — MySQL data-quality checks
 
@@ -190,4 +192,8 @@ The main lesson is that reliable analysis depends on the full process. Data qual
 
 ## Source
 
-- [From Database to Dashboard: My Journey Connecting MySQL to Excel and Building Interactive Data Stories](https://medium.com/@mutalibmumin870/from-database-to-dashboard-my-journey-connecting-mysql-to-excel-and-building-interactive-data-bab4684b9b08)
+The original article and the source for the screenshots in `Images/` is:
+
+- [From Database to Dashboard: My Journey Connecting MySQL to Excel and Building Interactive Data Stories — Medium](https://medium.com/@mutalibmumin870/from-database-to-dashboard-my-journey-connecting-mysql-to-excel-and-building-interactive-data-bab4684b9b08)
+
+The article is authored by [Mutalibmumin](https://medium.com/@mutalibmumin870).
