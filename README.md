@@ -192,7 +192,6 @@ The main lesson is that reliable analysis depends on the full process. Data qual
 
 ## Source
 
-The original article and the source for the screenshots in `Images/` is:
 
 - [From Database to Dashboard: My Journey Connecting MySQL to Excel and Building Interactive Data Stories — Medium](https://medium.com/@mutalibmumin870/from-database-to-dashboard-my-journey-connecting-mysql-to-excel-and-building-interactive-data-bab4684b9b08)
 
