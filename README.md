@@ -9,13 +9,26 @@ A portfolio repository documenting a MySQL-to-Excel data analytics workflow. The
 
 > **Scope note:** The source article documents the workflow and dashboard components, but it does not publish the underlying dataset, database schema, exact SQL statements, numerical findings, or the original dashboard workbook. This repository keeps those boundaries intact. It includes reusable SQL patterns, a documentation companion workbook, and illustrations derived from the documented process without fabricating results.
 
-![Workflow overview](Images/workflow-overview.png)
+## Original project screenshots
+
+The screenshots below are the original visuals embedded in the project write-up.
+
+### Figure 1 — MySQL data-quality checks
+
+![Figure 1a — MySQL duplicate-record check](Images/figure-1a-mysql-duplicate-check.png)
+
+![Figure 1b — MySQL NULL-value check](Images/figure-1b-mysql-null-check.png)
+
+### Figure 2 — Importing data into Excel via ODBC
+
+![Figure 2 — Importing data into Excel via ODBC](Images/figure-2-odbc-import.png)
 
 ## Table of contents
 
 - [Project overview](#project-overview)
 - [Objectives](#objectives)
 - [Dataset](#dataset)
+- [Original project screenshots](#original-project-screenshots)
 - [SQL checks for duplicates and NULLs](#sql-checks-for-duplicates-and-nulls)
 - [Data cleaning](#data-cleaning)
 - [Analysis](#analysis)
@@ -97,9 +110,21 @@ The final stage transformed the analysis into an interactive Excel dashboard. Th
 - **Charts and visualisations:** Make trends, comparisons and patterns easier to interpret.
 - **Slicers:** Let users filter the dashboard and explore different aspects of the data without manually changing the underlying tables.
 
-![Dashboard components](Images/dashboard-components.png)
+### Figure 3 — Data cleaning and standardisation in Power Query
 
-The illustration above represents the component types named in the article. It is not a screenshot of the original dashboard.
+![Figure 3 — Data cleaning and standardisation in Power Query](Images/figure-3-power-query-cleaning.png)
+
+### Figure 4 — Excel analysis worksheet
+
+![Figure 4 — Excel analysis worksheet](Images/figure-4-excel-analysis.png)
+
+### Figure 5 — PivotTables, KPIs and analysis calculations
+
+![Figure 5 — PivotTables, KPIs and analysis calculations](Images/figure-5-pivottables-and-kpis.png)
+
+### Figure 6 — Interactive Excel dashboard
+
+![Figure 6 — Interactive Excel dashboard](Images/figure-6-excel-dashboard.png)
 
 ## Key insights
 
@@ -144,8 +169,13 @@ These recommendations describe how to apply the documented process. They are not
 .
 ├── Amazon_Market_Ecommerce_Revenue_Analysis.xlsx
 ├── Images
-│   ├── dashboard-components.png
-│   └── workflow-overview.png
+│   ├── figure-1a-mysql-duplicate-check.png
+│   ├── figure-1b-mysql-null-check.png
+│   ├── figure-2-odbc-import.png
+│   ├── figure-3-power-query-cleaning.png
+│   ├── figure-4-excel-analysis.png
+│   ├── figure-5-pivottables-and-kpis.png
+│   └── figure-6-excel-dashboard.png
 ├── sql
 │   ├── README.md
 │   └── data_quality_checks.sql
