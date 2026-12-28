@@ -9,28 +9,74 @@ A portfolio repository documenting a MySQL-to-Excel data analytics workflow. The
 
 **Original article:** [Read the full Medium write-up](https://medium.com/@mutalibmumin870/from-database-to-dashboard-my-journey-connecting-mysql-to-excel-and-building-interactive-data-bab4684b9b08)
 
-> **Scope note:** The source article documents the workflow and dashboard components, but it does not publish the underlying dataset, database schema, exact SQL statements, numerical findings, or the original dashboard workbook. This repository keeps those boundaries intact. It includes reusable SQL patterns, a documentation companion workbook, and illustrations derived from the documented process without fabricating results.
+> **Scope note:** The source article documents the workflow and dashboard components, but it does not publish the underlying dataset, database schema, exact SQL statements, or the original dashboard workbook. This repository keeps those boundaries intact. The KPI values described below are transcribed from the visible project screenshots; no additional numerical results are fabricated.
 
-## Original project screenshots
+## Screenshots and figure guide
 
-The screenshots below are the original visuals embedded in the project write-up. They are included from the article source for portfolio reference; the captions and context can be verified in the original Medium article.
+The images below are project evidence, not decorative screenshots. Each figure shows a different stage of the documented Amazon market e-commerce revenue workflow. Read the short explanation before opening the image to understand the task being performed, the fields or controls visible, and how the step supports the next stage.
 
-### Figure 1 — MySQL data-quality checks
+### Figure 1a — MySQL duplicate-record check
 
 ![Figure 1a — MySQL duplicate-record check](Images/figure-1a-mysql-duplicate-check.png)
 
+**What the image shows:** A MySQL query groups rows from the `orders` table by `id`, counts the grouped records as `duplicate_count`, and keeps only groups where the count is greater than one.
+
+**Why this step matters:** Duplicate orders can inflate revenue, order counts, and product summaries. The result grid shown in the screenshot is empty, alongside the project note that no duplicates were found in the `orders` table. This check is performed before the data moves into Excel.
+
+### Figure 1b — MySQL NULL-value check and replacement
+
 ![Figure 1b — MySQL NULL-value check](Images/figure-1b-mysql-null-check.png)
 
-### Figure 2 — Importing data into Excel via ODBC
+**What the image shows:** The `customers` table is reviewed for missing city values. The visible SQL replaces `NULL` city entries with the label `unknown`, and the result grid displays customer records with fields such as `id`, `full_name`, `email`, `registration_date`, and `city`.
+
+**Why this step matters:** Replacing missing categorical values with an explicit label keeps the field usable in later grouping, filtering, and dashboard analysis. It also makes the cleaning decision visible instead of leaving blanks that could be misread as a separate category.
+
+### Figure 2 — Selecting MySQL tables through ODBC
 
 ![Figure 2 — Importing data into Excel via ODBC](Images/figure-2-odbc-import.png)
+
+**What the image shows:** Excel’s Navigator is connected to the `ecommerce` database through an ODBC connection. The available tables include `categories`, `customers`, `orders`, `payments`, and `products`; the `products` table is selected and previewed with fields such as `id`, `product_name`, `category_id`, `price`, `stock_quantity`, `rating`, and `categories`.
+
+**Why this step matters:** ODBC is the bridge between the MySQL source and the Excel analysis layer. Selecting the required tables keeps the downstream workbook connected to the database structure rather than relying on manual copy-and-paste.
+
+### Figure 3 — Profiling and cleaning orders in Power Query
+
+![Figure 3 — Data cleaning and standardisation in Power Query](Images/figure-3-power-query-cleaning.png)
+
+**What the image shows:** Power Query is working with the `orders` table. Column-quality indicators show valid, error, and empty percentages for fields such as `order_id`, `customer_id`, `order_date`, `total_amount`, `quantity`, and `discount_amount`. The applied steps include source navigation, changed types, renamed or removed columns, and an added custom column. The formula bar shows `net_revenue` calculated as `total_amount - discount_amount`.
+
+**Why this step matters:** This is where the imported data becomes analysis-ready. Type changes support reliable calculations, column cleanup reduces confusion, and `net_revenue` creates a direct measure for evaluating revenue after discounts.
+
+### Figure 4 — Prepared Excel analysis table
+
+![Figure 4 — Excel analysis worksheet](Images/figure-4-excel-analysis.png)
+
+**What the image shows:** The cleaned `orders` table is loaded into Excel with fields including `order_id`, `customer_id`, `order_date`, `total_amount`, `quantity`, `discount_amount`, `order_status`, and `net_revenue`. The visible rows show how order status labels such as `High orders`, `Medium orders`, and `Low orders` sit alongside the calculated revenue field.
+
+**Why this step matters:** This worksheet is the prepared analytical layer. It gives PivotTables and dashboard measures a consistent table with standardised fields and a calculated net-revenue value.
+
+### Figure 5 — KPIs, monthly revenue, order status, and product summaries
+
+![Figure 5 — PivotTables, KPIs and analysis calculations](Images/figure-5-pivottables-and-kpis.png)
+
+**What the image shows:** The Excel analysis sheet presents four headline KPIs: total revenue of `$736,400.29`, `29,783.00` units sold, `600` total orders, and an average order value of `$1,227`. It also includes a monthly revenue PivotTable, revenue by order status, and a top-products summary.
+
+**Why this step matters:** PivotTables convert row-level transactions into decision-ready summaries. The KPI row provides a fast performance view, while the supporting tables explain how revenue is distributed across months, order-status groups, and products.
+
+### Figure 6 — Interactive Excel dashboard
+
+![Figure 6 — Interactive Excel dashboard](Images/figure-6-excel-dashboard.png)
+
+**What the image shows:** The dashboard brings the project into one view. Its controls include `order_status`, `order_date (Year)`, and buttons for `High orders`, `Low orders`, `Medium orders`, and years `2021`, `2022`, and `2023`. The dashboard displays total revenue, total units sold, total orders, average order value, revenue by month, top products by revenue, revenue by order status, and the top five categories by average price.
+
+**Why this step matters:** The dashboard is the presentation layer of the workflow. KPIs answer the first-level performance questions, charts show comparisons and movement, and slicers let a user change the view without editing the underlying tables.
 
 ## Table of contents
 
 - [Project overview](#project-overview)
 - [Objectives](#objectives)
 - [Dataset](#dataset)
-- [Original project screenshots](#original-project-screenshots)
+- [Screenshots and figure guide](#screenshots-and-figure-guide)
 - [SQL checks for duplicates and NULLs](#sql-checks-for-duplicates-and-nulls)
 - [Data cleaning](#data-cleaning)
 - [Analysis](#analysis)
@@ -112,21 +158,6 @@ The final stage transformed the analysis into an interactive Excel dashboard. Th
 - **Charts and visualisations:** Make trends, comparisons and patterns easier to interpret.
 - **Slicers:** Let users filter the dashboard and explore different aspects of the data without manually changing the underlying tables.
 
-### Figure 3 — Data cleaning and standardisation in Power Query
-
-![Figure 3 — Data cleaning and standardisation in Power Query](Images/figure-3-power-query-cleaning.png)
-
-### Figure 4 — Excel analysis worksheet
-
-![Figure 4 — Excel analysis worksheet](Images/figure-4-excel-analysis.png)
-
-### Figure 5 — PivotTables, KPIs and analysis calculations
-
-![Figure 5 — PivotTables, KPIs and analysis calculations](Images/figure-5-pivottables-and-kpis.png)
-
-### Figure 6 — Interactive Excel dashboard
-
-![Figure 6 — Interactive Excel dashboard](Images/figure-6-excel-dashboard.png)
 
 ## Key insights
 
@@ -141,7 +172,7 @@ The source documentation records these process-level lessons:
 - KPIs, charts and slicers help present analysis in an interactive format.
 - Clear presentation helps readers interpret analytical work and use it for decision-making.
 
-No numerical revenue insights, rankings, trends, or performance values are stated in the article, so none are added here.
+No additional revenue insights, rankings, trends, or performance values are inferred beyond what is visibly shown in the project screenshots.
 
 ## Recommendations
 
